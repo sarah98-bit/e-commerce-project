@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kikapu Freshi - Organic Produce Subscription</title>
+<!-- load tailwind css for responsive design -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+rel="stylesheet">
+<style>
+body { font-family: 'Inter', sans-serif; background-color: #f7fee7; }
+/* custom styles for navigation bar - week 5 */
+.nav-link { transition: color 0.2s; }
+.nav-link:hover { color: #84cc16; }
+/* custom style for the secure badge - week 6 */
+.secure-badge { background-color: #22c55e; color: white; padding: 4px 12px; border-radius: 9999px;
+font-size: 0.75rem; font-weight: 600; }
+</style>
+</head>
+<body class="text-gray-800">
+
+<!-- mobile-first navigation (week 5) -->
+<header class="bg-white shadow-md sticky top-0 z-10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+
+<!-- logo -->
+
+<a href="#" class="text-2xl font-bold text-green-700">Kikapu <span class="text-yellow-
+600">Freshi</span></a>
+
+<!-- desktop menu (hidden on mobile) -->
+<nav class="hidden sm:flex space-x-8">
+<a href="#product" class="nav-link text-gray-600">baskets</a>
+<a href="#" class="nav-link text-gray-600">how it works</a>
+<a href="#" class="nav-link text-gray-600">faqs</a>
+<button id="open-register-modal-desktop" class="bg-green-600 hover:bg-green-700 text-white px-4
+py-2 rounded-lg transition shadow-md">sign up / login</button>
+</nav>
+
+<!-- mobile hamburger icon (week 5) -->
+<button id="menu-button" class="sm:hidden p-2 rounded-md focus:outline-none focus:ring-2
+focus:ring-green-500">
+<svg class="h-6 w-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+
+xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-
+width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+
+</button>
+</div>
+</div>
+</header>
+
+<!-- off-canvas mobile menu (week 5) -->
+<div id="mobile-menu" class="fixed inset-0 z-20 bg-gray-800 bg-opacity-75 hidden sm:hidden">
+<div class="fixed top-0 right-0 w-64 h-full bg-white shadow-xl transform transition-transform
+duration-300 translate-x-full" id="mobile-menu-content">
+<div class="p-4">
+<button id="close-menu-button" class="absolute top-4 right-4 text-gray-600 hover:text-red-500">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+
+xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-
+width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+
+</button>
+<nav class="pt-10 flex flex-col space-y-4">
+<a href="#product" class="text-lg text-gray-800 hover:text-green-600">baskets</a>
+<a href="#" class="text-lg text-gray-800 hover:text-green-600">how it works</a>
+<a href="#" class="text-lg text-gray-800 hover:text-green-600">faqs</a>
+<button id="open-register-modal-mobile" class="w-full text-left text-lg text-white bg-green-600
+hover:bg-green-700 px-4 py-2 rounded-lg transition">sign up / login</button>
+</nav>
+</div>
+</div>
+</div>
+
+<!-- main content (week 4 - homepage layout) -->
+<main class="container mx-auto p-4 sm:p-8">
+<!-- hero section (week 4 - core value proposition) -->
+
+<section class="bg-white rounded-xl shadow-lg p-6 md:p-12 mb-12 text-center border border-green-
+200">
+
+<h1 class="text-3xl sm:text-5xl font-extrabold text-green-700 mb-4">organic freshness, delivered
+weekly in nyeri.</h1>
+<p class="text-lg sm:text-xl text-gray-600 mb-8">skip the market stress. get certified, farm-direct
+produce delivered to your door.</p>
+<button class="bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-3 px-8 rounded-full text-xl
+transition shadow-xl" onclick="document.getElementById('product').scrollIntoView({ behavior:
+'smooth' });">
+start my subscription
+</button>
+</section>
+
+<!-- product listing section (week 7) -->
+<section id="product" class="mb-12">
+<h2 class="text-3xl font-bold text-center mb-8 text-gray-700">our most popular basket</h2>
+
+<div class="bg-white rounded-xl shadow-2xl p-6 md:p-8 flex flex-col lg:flex-row gap-8">
+<!-- product image / gallery mock-up -->
+<div class="lg:w-1/2 flex justify-center items-center">
+<!-- this represents the visual mockup of an engaging image/video clip (week 7) -->
+<div class="w-full h-64 md:h-96 bg-gray-100 rounded-lg flex items-center justify-center text-gray-500
+border-2 border-dashed border-green-300">
+[mock product image: the family weekly basket]
+</div>
+</div>
+
+<!-- product details and cta (week 7 - conversion focus) -->
+<div class="lg:w-1/2">
+<h3 class="text-3xl font-bold mb-2">the family weekly basket (feeds 4)</h3>
+<!-- trust signals (week 7) -->
+<div class="flex items-center mb-4 text-yellow-500">
+★★★★★ <span class="text-gray-500 text-sm ml-2">(48 reviews)</span>
+<span class="secure-badge ml-4 bg-green-600">verified organic seller</span>
+</div>
+
+<!-- pricing and value proposition (week 7) -->
+<div class="mb-6">
+<p class="text-sm text-red-500 line-through">standard price: ksh 3,500</p>
+<p class="text-4xl font-extrabold text-green-700">ksh 2,999 <span class="text-base text-gray-500">/
+week (subscription price)</span></p>
+</div>
+
+<!-- key details / product features (integrity - week 7) -->
+<h4 class="text-lg font-semibold mb-2 text-gray-700">basket contents (rotating weekly):</h4>
+<ul class="list-disc list-inside space-y-1 text-gray-600 mb-6 pl-4">
+<li>5kg mixed seasonal vegetables (carrots, kale, spinach)</li>
+
+<li>3kg mixed fruits (bananas, mangoes, passion fruit)</li>
+<li>1 dozen organic free-range eggs</li>
+<li>free delivery within nyeri county</li>
+</ul>
+
+<!-- delivery and fulfillment details (availability - week 7) -->
+<div class="bg-yellow-100 p-4 rounded-lg mb-6 border border-yellow-300 text-sm">
+<p class="font-semibold text-yellow-700">delivery & fulfillment:</p>
+<p>estimated delivery: every tuesday or friday.</p>
+<p>shipping cost: ksh 0 (free for subscriptions).</p>
+</div>
+
+<!-- call-to-action (cta) (week 7) -->
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg text-lg
+transition shadow-lg" id="add-to-cart-btn">add to cart</button>
+<button class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-3 rounded-lg text-lg
+transition shadow-md" id="buy-now-btn">buy now</button>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- secure registration/checkout modal (week 6) -->
+<div id="register-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 z-50 hidden flex items-center
+justify-center p-4">
+<div class="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden">
+<!-- modal header -->
+<div class="p-6 bg-green-500 text-white flex justify-between items-center">
+
+<h3 class="text-2xl font-bold">secure registration</h3>
+<button id="close-register-modal" class="text-white hover:text-gray-200">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+
+xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-
+width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+
+</button>
+</div>
+<!-- modal body (secure form mock-up) -->
+<div class="p-6">
+<!-- confidentiality indicator (week 6) -->
+<div class="flex items-center justify-center bg-yellow-50 text-yellow-700 p-3 rounded-lg mb-4 border
+border-yellow-300">
+<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+
+xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-
+width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-
+
+10V7a4 4 0 00-8 0v4h8z"></path></svg>
+<span class="font-semibold text-sm">secured by ssl: 256-bit encryption.</span>
+</div>
+
+<form id="registration-form">
+<div class="mb-4">
+<label for="reg-email" class="block text-sm font-medium text-gray-700">email address</label>
+<input type="email" id="reg-email" required class="mt-1 block w-full border-gray-300 rounded-md
+shadow-sm p-3 focus:ring-green-500 focus:border-green-500" placeholder="e.g.,
+ciko.wa.mboga@example.com">
+</div>
+<div class="mb-4 relative">
+<label for="reg-password" class="block text-sm font-medium text-gray-700">password</label>
+<!-- password security icon (week 6) -->
+<div class="absolute inset-y-0 right-0 top-6 flex items-center pr-3 pointer-events-none">
+<svg class="h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-
+
+width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-
+10V7a4 4 0 00-8 0v4h8z"></path></svg>
+</div>
+<input type="password" id="reg-password" required class="mt-1 block w-full border-gray-300
+rounded-md shadow-sm p-3 pr-10 focus:ring-green-500 focus:border-green-500" minlength="8"
+placeholder="minimum 8 characters">
+</div>
+
+<div class="mb-6 relative">
+<label for="reg-confirm-password" class="block text-sm font-medium text-gray-700">confirm
+password</label>
+<!-- password security icon (week 6) -->
+<div class="absolute inset-y-0 right-0 top-6 flex items-center pr-3 pointer-events-none">
+<svg class="h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+
+xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-
+width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-
+
+10V7a4 4 0 00-8 0v4h8z"></path></svg>
+</div>
+
+<input type="password" id="reg-confirm-password" required class="mt-1 block w-full border-gray-
+300 rounded-md shadow-sm p-3 pr-10 focus:ring-green-500 focus:border-green-500" placeholder="re-
+enter password">
+
+</div>
+
+<!-- payment trust indicators (mock security seal - week 6) -->
+<div class="flex justify-center space-x-4 mb-4">
+<img src="https://placehold.co/60x20/007bff/white?text=visa" alt="visa accepted" class="rounded">
+<img src="https://placehold.co/60x20/22c55e/white?text=m-pesa" alt="m-pesa accepted"
+class="rounded">
+<img src="https://placehold.co/80x20/84cc16/white?text=secure+seal" alt="security seal"
+class="rounded">
+</div>
+
+<button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3
+rounded-lg transition shadow-md">create account</button>
+</form>
+</div>
+</div>
+</div>
+
+<!-- javascript for interaction (week 5 & 6) -->
+<script>
+// week 5: mobile menu logic
+const menuButton = document.getElementById('menu-button');
+const closeMenuButton = document.getElementById('close-menu-button');
+const mobileMenu = document.getElementById('mobile-menu');
+const mobileMenuContent = document.getElementById('mobile-menu-content');
+
+const openMenu = () => {
+mobileMenu.classList.remove('hidden');
+setTimeout(() => { mobileMenuContent.classList.remove('translate-x-full'); }, 10);
+};
+
+const closeMenu = () => {
+mobileMenuContent.classList.add('translate-x-full');
+setTimeout(() => { mobileMenu.classList.add('hidden'); }, 300); // hide after transition
+};
+
+menuButton.addEventListener('click', openMenu);
+closeMenuButton.addEventListener('click', closeMenu);
+mobileMenu.addEventListener('click', (e) => {
+// close if clicking on the background overlay
+if (e.target === mobileMenu) {
+
+closeMenu();
+}
+});
+// week 6: secure form modal logic
+const registerModal = document.getElementById('register-modal');
+const openRegisterButtons = [
+document.getElementById('open-register-modal-desktop'),
+document.getElementById('open-register-modal-mobile'),
+document.getElementById('add-to-cart-btn'), // also triggers registration/login prompt for checkout
+document.getElementById('buy-now-btn')
+];
+const closeRegisterButton = document.getElementById('close-register-modal');
+const registrationForm = document.getElementById('registration-form');
+
+openRegisterButtons.forEach(btn => {
+if (btn) {
+btn.addEventListener('click', () => {
+registerModal.classList.remove('hidden');
+closeMenu(); // ensure mobile menu closes if open
+});
+}
+});
+
+closeRegisterButton.addEventListener('click', () => {
+registerModal.classList.add('hidden');
+});
+
+registerModal.addEventListener('click', (e) => {
+if (e.target === registerModal) {
+registerModal.classList.add('hidden');
+
+}
+});
+
+// week 6: basic client-side password validation (integrity check)
+registrationForm.addEventListener('submit', function(e) {
+e.preventDefault();
+const password = document.getElementById('reg-password').value;
+const confirmPassword = document.getElementById('reg-confirm-password').value;
+
+if (password !== confirmPassword) {
+// custom modal/message box should be used instead of alert()
+alert('error: passwords do not match. please check and try again.');
+return;
+}
+
+// in a real app, this is where successful registration/login logic would go
+alert('success: form submitted (mockup only)! registration complete.');
+registerModal.classList.add('hidden');
+});
+
+// fallback for alert() constraint violation (replace with message box in real app)
+function alert(message) {
+console.log(message);
+const modal = document.createElement('div');
+modal.innerHTML = `
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900 bg-opacity-75">
+<div class="bg-white rounded-xl shadow-2xl w-full max-w-sm p-6 text-center">
+<p class="text-lg font-semibold mb-4">${message}</p>
+<button onclick="this.parentNode.parentNode.remove()" class="bg-green-600 hover:bg-green-700
+text-white font-bold py-2 px-4 rounded-lg">close</button>
+
+</div>
+</div>
+`;
+document.body.appendChild(modal);
+}
+</script>
+
+</body>
+</html>
